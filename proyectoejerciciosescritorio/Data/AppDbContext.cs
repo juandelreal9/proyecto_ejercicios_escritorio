@@ -27,6 +27,14 @@ public class AppDbContext : DbContext
         catch
         {
         }
+
+        try
+        {
+            Database.ExecuteSqlRaw("ALTER TABLE Ejercicios ADD COLUMN EsEnCasa INTEGER NOT NULL DEFAULT 0");
+        }
+        catch
+        {
+        }
     }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

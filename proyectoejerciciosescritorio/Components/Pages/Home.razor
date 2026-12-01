@@ -234,7 +234,11 @@
                                         <div class="best-match-info">
                                             <div class="best-match-name">@bestMatch.Nombre</div>
                                             <div class="best-match-group">
-                                                <i class="bi bi-layers-fill"></i> @bestMatch.GrupoMuscular
+                                                <span><i class="bi bi-layers-fill"></i> @bestMatch.GrupoMuscular</span>
+                                                @if (bestMatch.EsEnCasa && !bestMatch.GrupoMuscular.Equals("En Casa", StringComparison.OrdinalIgnoreCase))
+                                                {
+                                                    <span class="best-match-home-tag"><i class="bi bi-house-door-fill"></i> En Casa</span>
+                                                }
                                             </div>
                                         </div>
                                         <div class="best-match-cta">
@@ -257,7 +261,7 @@
                                                         class="suggestion-chip @(idx == selectedSuggestionIndex ? "selected" : "")"
                                                         @onclick="() => InsertExerciseAndGoToSeries(sug)">
                                                     <span class="chip-name">@sug.Nombre</span>
-                                                    <span class="chip-group">@sug.GrupoMuscular</span>
+                                                    <span class="chip-group">@sug.GrupoMuscular@(sug.EsEnCasa && !sug.GrupoMuscular.Equals("En Casa", StringComparison.OrdinalIgnoreCase) ? " · En Casa" : "")</span>
                                                 </button>
                                             }
                                         </div>
@@ -1153,6 +1157,7 @@
     {
         string nameNorm = NormalizeText(ej.Nombre);
         string groupNorm = NormalizeText(ej.GrupoMuscular);
+        string homeNorm = ej.EsEnCasa ? "en casa" : string.Empty;
         string[] nameTokens = nameNorm.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
         if (nameNorm == queryNorm)
@@ -1179,6 +1184,11 @@
                 matchedTokens++;
             }
             else if (groupNorm.StartsWith(qt, StringComparison.Ordinal))
+            {
+                score += 150;
+                matchedTokens++;
+            }
+            else if (!string.IsNullOrEmpty(homeNorm) && (qt == "casa" || homeNorm.Contains(qt, StringComparison.Ordinal)))
             {
                 score += 150;
                 matchedTokens++;

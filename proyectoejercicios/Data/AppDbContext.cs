@@ -28,6 +28,15 @@ public class AppDbContext : DbContext
         {
             // La columna ya existe o la tabla se acaba de crear con ella
         }
+
+        try
+        {
+            Database.ExecuteSqlRaw("ALTER TABLE Ejercicios ADD COLUMN EsEnCasa INTEGER NOT NULL DEFAULT 0");
+        }
+        catch
+        {
+            // La columna ya existe o la tabla se acaba de crear con ella
+        }
     }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

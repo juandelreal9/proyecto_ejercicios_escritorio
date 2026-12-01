@@ -46,6 +46,11 @@
                        @bind="formCustomGroup" />
             }
 
+            <label class="editor-checkbox-row" title="Permite identificar este ejercicio con doble etiqueta (su grupo muscular + En Casa)">
+                <input type="checkbox" @bind="formIsHome" />
+                <span><i class="bi bi-house-door-fill"></i> También se puede realizar En Casa (doble etiqueta)</span>
+            </label>
+
             <label class="editor-label">Imagen del Ejercicio:</label>
             <div class="editor-image-box">
                 <div class="editor-image-actions">
@@ -140,7 +145,7 @@
                         title="Haz clic para desplegar u ocultar los ejercicios de @group.Key">
                     <span class="group-header-left">
                         <i class="bi @(isExpanded ? "bi-chevron-down" : "bi-chevron-right") group-chevron"></i>
-                        <i class="bi bi-layers-fill"></i>
+                        <i class="bi @(group.Key.Equals(HomeCategoryName, StringComparison.OrdinalIgnoreCase) ? "bi-house-door-fill" : "bi-layers-fill")"></i>
                         <span>@group.Key</span>
                     </span>
                     <span class="catalog-group-badge">@group.Count()</span>
@@ -170,6 +175,12 @@
                                     <div class="catalog-card-name" title="@ej.Nombre">@ej.Nombre</div>
                                     <div class="catalog-card-meta">
                                         <span class="catalog-card-tag">@ej.GrupoMuscular</span>
+                                        @if (ej.EsEnCasa && !ej.GrupoMuscular.Equals(HomeCategoryName, StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <span class="catalog-card-tag tag-home" title="También se puede realizar en casa">
+                                                <i class="bi bi-house-door-fill"></i> En Casa
+                                            </span>
+                                        }
                                         @if (!string.IsNullOrWhiteSpace(ej.UrlExplicacion))
                                         {
                                             <a href="@GetNavUrl(ej.UrlExplicacion)" target="_blank" class="catalog-card-link" title="Abrir video">
@@ -221,9 +232,12 @@
     // Set of expanded muscle groups in the accordion dropdown list
     private HashSet<string> expandedGroups = new(StringComparer.OrdinalIgnoreCase);
 
+    private const string HomeCategoryName = "En Casa";
+
     private string formName = string.Empty;
     private string formGroup = "Pecho";
     private string formCustomGroup = string.Empty;
+    private bool formIsHome = false;
     private string formImage = string.Empty;
     private string formUrl = string.Empty;
 
@@ -237,14 +251,29 @@
         "Tríceps",
         "Antebrazos",
         "Core",
-        "Cuerpo Completo"
+        "Cuerpo Completo",
+        "En Casa"
     };
 
-    private IEnumerable<string> AvailableGroups =>
-        Ejercicios
-            .Select(e => string.IsNullOrWhiteSpace(e.GrupoMuscular) ? "General" : e.GrupoMuscular)
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .OrderBy(g => g);
+    private IEnumerable<string> AvailableGroups
+    {
+        get
+        {
+            var groups = Ejercicios
+                .Select(e => string.IsNullOrWhiteSpace(e.GrupoMuscular) ? "General" : e.GrupoMuscular)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            if (Ejercicios.Any(e => e.EsEnCasa) && !groups.Contains(HomeCategoryName, StringComparer.OrdinalIgnoreCase))
+            {
+                groups.Add(HomeCategoryName);
+            }
+
+            return groups
+                .OrderByDescending(g => g.Equals(HomeCategoryName, StringComparison.OrdinalIgnoreCase))
+                .ThenBy(g => g);
+        }
+    }
 
     private bool AreAllExpanded =>
         AvailableGroups.Any() && AvailableGroups.All(g => expandedGroups.Contains(g));
@@ -294,9 +323,16 @@
         }
     }
 
-    private int GetGroupCount(string group) =>
-        Ejercicios.Count(e => (string.IsNullOrWhiteSpace(e.GrupoMuscular) ? "General" : e.GrupoMuscular)
+    private int GetGroupCount(string group)
+    {
+        if (group.Equals(HomeCategoryName, StringComparison.OrdinalIgnoreCase))
+        {
+            return Ejercicios.Count(e => e.EsEnCasa || e.GrupoMuscular.Equals(HomeCategoryName, StringComparison.OrdinalIgnoreCase));
+        }
+
+        return Ejercicios.Count(e => (string.IsNullOrWhiteSpace(e.GrupoMuscular) ? "General" : e.GrupoMuscular)
             .Equals(group, StringComparison.OrdinalIgnoreCase));
+    }
 
     private IEnumerable<IGrouping<string, Ejercicio>> GroupedFilteredExercises
     {
@@ -308,19 +344,43 @@
             {
                 query = query.Where(e =>
                     e.Nombre.Contains(searchQuery, StringComparison.OrdinalIgnoreCase) ||
-                    e.GrupoMuscular.Contains(searchQuery, StringComparison.OrdinalIgnoreCase));
+                    e.GrupoMuscular.Contains(searchQuery, StringComparison.OrdinalIgnoreCase) ||
+                    (e.EsEnCasa && HomeCategoryName.Contains(searchQuery, StringComparison.OrdinalIgnoreCase)));
             }
 
             if (!string.IsNullOrWhiteSpace(selectedGroup))
             {
-                query = query.Where(e =>
-                    (string.IsNullOrWhiteSpace(e.GrupoMuscular) ? "General" : e.GrupoMuscular)
-                    .Equals(selectedGroup, StringComparison.OrdinalIgnoreCase));
+                if (selectedGroup.Equals(HomeCategoryName, StringComparison.OrdinalIgnoreCase))
+                {
+                    return query
+                        .Where(e => e.EsEnCasa || e.GrupoMuscular.Equals(HomeCategoryName, StringComparison.OrdinalIgnoreCase))
+                        .OrderBy(e => e.Nombre)
+                        .GroupBy(_ => HomeCategoryName);
+                }
+
+                return query
+                    .Where(e => (string.IsNullOrWhiteSpace(e.GrupoMuscular) ? "General" : e.GrupoMuscular)
+                        .Equals(selectedGroup, StringComparison.OrdinalIgnoreCase))
+                    .OrderBy(e => e.Nombre)
+                    .GroupBy(e => string.IsNullOrWhiteSpace(e.GrupoMuscular) ? "General" : e.GrupoMuscular);
             }
 
-            return query
-                .GroupBy(e => string.IsNullOrWhiteSpace(e.GrupoMuscular) ? "General" : e.GrupoMuscular)
-                .OrderBy(g => g.Key);
+            var taggedEntries = new List<(string Category, Ejercicio Exercise)>();
+            foreach (var ej in query)
+            {
+                string primaryGroup = string.IsNullOrWhiteSpace(ej.GrupoMuscular) ? "General" : ej.GrupoMuscular;
+                taggedEntries.Add((primaryGroup, ej));
+
+                if (ej.EsEnCasa && !primaryGroup.Equals(HomeCategoryName, StringComparison.OrdinalIgnoreCase))
+                {
+                    taggedEntries.Add((HomeCategoryName, ej));
+                }
+            }
+
+            return taggedEntries
+                .GroupBy(x => x.Category, x => x.Exercise, StringComparer.OrdinalIgnoreCase)
+                .OrderByDescending(g => g.Key.Equals(HomeCategoryName, StringComparison.OrdinalIgnoreCase))
+                .ThenBy(g => g.Key);
         }
     }
 
@@ -336,6 +396,7 @@
             formName = string.Empty;
             formGroup = "Pecho";
             formCustomGroup = string.Empty;
+            formIsHome = false;
             formImage = string.Empty;
             formUrl = string.Empty;
             showAddForm = true;
@@ -357,6 +418,7 @@
             formGroup = "Otro";
             formCustomGroup = ej.GrupoMuscular;
         }
+        formIsHome = ej.EsEnCasa || ej.GrupoMuscular.Equals(HomeCategoryName, StringComparison.OrdinalIgnoreCase);
         formImage = ej.RutaImagen ?? string.Empty;
         formUrl = ej.UrlExplicacion ?? string.Empty;
     }
@@ -368,6 +430,7 @@
         formName = string.Empty;
         formGroup = "Pecho";
         formCustomGroup = string.Empty;
+        formIsHome = false;
         formImage = string.Empty;
         formUrl = string.Empty;
     }
@@ -408,6 +471,8 @@
             ? (string.IsNullOrWhiteSpace(formCustomGroup) ? "General" : formCustomGroup.Trim())
             : formGroup;
 
+        bool isHome = formIsHome || finalGroup.Equals(HomeCategoryName, StringComparison.OrdinalIgnoreCase);
+
         if (editingExerciseId.HasValue)
         {
             var existing = DbContext.Ejercicios.Find(editingExerciseId.Value);
@@ -415,6 +480,7 @@
             {
                 existing.Nombre = formName.Trim();
                 existing.GrupoMuscular = finalGroup;
+                existing.EsEnCasa = isHome;
                 existing.RutaImagen = formImage?.Trim() ?? string.Empty;
                 existing.UrlExplicacion = formUrl?.Trim() ?? string.Empty;
                 DbContext.SaveChanges();
@@ -431,6 +497,7 @@
             {
                 Nombre = formName.Trim(),
                 GrupoMuscular = finalGroup,
+                EsEnCasa = isHome,
                 RutaImagen = formImage?.Trim() ?? string.Empty,
                 UrlExplicacion = formUrl?.Trim() ?? string.Empty
             };

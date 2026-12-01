@@ -449,6 +449,17 @@
     word-break: break-word;
 }
 
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+.grid-view .tags-row {
+    justify-content: center;
+}
+
 .muscle-tag {
     align-self: flex-start;
     font-size: 0.65rem;
@@ -458,6 +469,32 @@
     padding: 1px 7px;
     border-radius: 999px;
     border: 1px solid #7dd3fc;
+}
+
+.muscle-tag.home-tag {
+    background: #d1fae5;
+    color: #047857;
+    border-color: #6ee7b7;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.form-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #047857;
+    cursor: pointer;
+}
+
+.form-checkbox-label input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #059669;
 }
 
 .exercise-link-pill {

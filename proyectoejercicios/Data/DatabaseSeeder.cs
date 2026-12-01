@@ -60,9 +60,9 @@ public static class DatabaseSeeder
         // Pecho (12)
         new Ejercicio { Nombre = "Cruces en Poleas de Abajo hacia Arriba", RutaImagen = "cruces_en_poleas_de_abajo_hacia_arriba.jpg", GrupoMuscular = "Pecho" },
         new Ejercicio { Nombre = "Fondos en Paralelo", RutaImagen = "fondos_en_paralelo.jpg", GrupoMuscular = "Pecho" },
-        new Ejercicio { Nombre = "Lagartijas", RutaImagen = "lagartijas.jpg", GrupoMuscular = "Pecho" },
-        new Ejercicio { Nombre = "Lagartijas Arqueras", RutaImagen = "lagartijas_arqueras.jpg", GrupoMuscular = "Pecho" },
-        new Ejercicio { Nombre = "Lagartijas Rodillas al Suelo", RutaImagen = "lagartijas_rodillas_al_suelo.jpg", GrupoMuscular = "Pecho" },
+        new Ejercicio { Nombre = "Lagartijas", RutaImagen = "lagartijas.jpg", GrupoMuscular = "Pecho", EsEnCasa = true },
+        new Ejercicio { Nombre = "Lagartijas Arqueras", RutaImagen = "lagartijas_arqueras.jpg", GrupoMuscular = "Pecho", EsEnCasa = true },
+        new Ejercicio { Nombre = "Lagartijas Rodillas al Suelo", RutaImagen = "lagartijas_rodillas_al_suelo.jpg", GrupoMuscular = "Pecho", EsEnCasa = true },
         new Ejercicio { Nombre = "Peck Fly", RutaImagen = "peck_fly.jpg", GrupoMuscular = "Pecho" },
         new Ejercicio { Nombre = "Press Cables", RutaImagen = "press_cables.jpg", GrupoMuscular = "Pecho" },
         new Ejercicio { Nombre = "Press Declinado con Barra", RutaImagen = "press_declinado_con_barra.jpg", GrupoMuscular = "Pecho" },
@@ -71,7 +71,8 @@ public static class DatabaseSeeder
         new Ejercicio { Nombre = "Press Inclinado con Mancuerna", RutaImagen = "press_inclinado_con_mancuerna.jpg", GrupoMuscular = "Pecho" },
         new Ejercicio { Nombre = "Pullover con Mancuerna en Banco Plano", RutaImagen = "pullover_con_mancuerna_en_banco_plano.jpg", GrupoMuscular = "Pecho" },
 
-        // Espalda (14)
+        // Espalda (16)
+        new Ejercicio { Nombre = "Ángeles de Nieve Boca Abajo", RutaImagen = "angeles_de_nieve_boca_abajo.jpg", GrupoMuscular = "Espalda", EsEnCasa = true },
         new Ejercicio { Nombre = "Australianas", RutaImagen = "australianas.jpg", GrupoMuscular = "Espalda" },
         new Ejercicio { Nombre = "Dominada Comando", RutaImagen = "dominada_comando.jpg", GrupoMuscular = "Espalda" },
         new Ejercicio { Nombre = "Dominadas", RutaImagen = "dominadas.jpg", GrupoMuscular = "Espalda" },
@@ -86,37 +87,46 @@ public static class DatabaseSeeder
         new Ejercicio { Nombre = "Remo en Máquina Sentado", RutaImagen = "remo_en_maquina_sentado.jpg", GrupoMuscular = "Espalda" },
         new Ejercicio { Nombre = "Remo Sentado", RutaImagen = "remo_sentado.jpg", GrupoMuscular = "Espalda" },
         new Ejercicio { Nombre = "Remo T Abierto", RutaImagen = "remo_t_abierto.jpg", GrupoMuscular = "Espalda" },
+        new Ejercicio { Nombre = "Remo Unilateral con Mochila", RutaImagen = "remo_unilateral_con_mochila.jpg", GrupoMuscular = "Espalda", EsEnCasa = true },
 
-        // Piernas (27)
+        // Piernas (34)
         new Ejercicio { Nombre = "Abductor", RutaImagen = "abductor.jpg", GrupoMuscular = "Piernas" },
         new Ejercicio { Nombre = "Buenos Días con Barra", RutaImagen = "buenos_dias_con_barra.jpg", GrupoMuscular = "Piernas" },
-        new Ejercicio { Nombre = "Desplante Búlgaro", RutaImagen = "desplante_bulgaro.jpg", GrupoMuscular = "Piernas" },
-        new Ejercicio { Nombre = "Desplante en Reversa", RutaImagen = "desplante_en_reversa.jpg", GrupoMuscular = "Piernas" },
-        new Ejercicio { Nombre = "Desplantes Dobles", RutaImagen = "desplantes_dobles.jpg", GrupoMuscular = "Piernas" },
-        new Ejercicio { Nombre = "Desplantes Libres", RutaImagen = "desplantes_libres.jpg", GrupoMuscular = "Piernas" },
+        new Ejercicio { Nombre = "Curl Femoral Deslizante con Toalla", RutaImagen = "curl_femoral_deslizante_con_toalla.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
+        new Ejercicio { Nombre = "Desplante Búlgaro", RutaImagen = "desplante_bulgaro.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
+        new Ejercicio { Nombre = "Desplante en Reversa", RutaImagen = "desplante_en_reversa.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
+        new Ejercicio { Nombre = "Desplante Lateral", RutaImagen = "desplante_lateral.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
+        new Ejercicio { Nombre = "Desplantes Dobles", RutaImagen = "desplantes_dobles.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
+        new Ejercicio { Nombre = "Desplantes Libres", RutaImagen = "desplantes_libres.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
         new Ejercicio { Nombre = "Elevación de Talones Sentado en Máquina", RutaImagen = "elevacion_de_talones_sentado_en_maquina.jpg", GrupoMuscular = "Piernas" },
+        new Ejercicio { Nombre = "Elevación de Talones Tipo Burro", RutaImagen = "elevacion_de_talones_tipo_burro.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
+        new Ejercicio { Nombre = "Elevación de Talones Unilateral en Escalón", RutaImagen = "elevacion_de_talones_unilateral_en_escalon.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
         new Ejercicio { Nombre = "Extensión de Cuádriceps", RutaImagen = "extension_de_cuadriceps.jpg", GrupoMuscular = "Piernas" },
         new Ejercicio { Nombre = "Femoral Acostado", RutaImagen = "femoral_acostado.jpg", GrupoMuscular = "Piernas" },
         new Ejercicio { Nombre = "Femoral Sentado", RutaImagen = "femoral_sentado.jpg", GrupoMuscular = "Piernas" },
         new Ejercicio { Nombre = "Goblet Squat", RutaImagen = "goblet_squat.jpg", GrupoMuscular = "Piernas" },
         new Ejercicio { Nombre = "Hip Thrust", RutaImagen = "hip_thrust.jpg", GrupoMuscular = "Piernas" },
         new Ejercicio { Nombre = "Pantorrilla", RutaImagen = "pantorrilla.jpg", GrupoMuscular = "Piernas" },
-        new Ejercicio { Nombre = "Pantorrilla Individual", RutaImagen = "pantorrilla_individual.png", GrupoMuscular = "Piernas" },
+        new Ejercicio { Nombre = "Pantorrilla Individual", RutaImagen = "pantorrilla_individual.png", GrupoMuscular = "Piernas", EsEnCasa = true },
         new Ejercicio { Nombre = "Patada de Glúteo en Polea", RutaImagen = "patada_de_gluteo_en_polea.jpg", GrupoMuscular = "Piernas" },
-        new Ejercicio { Nombre = "Patada Lateral", RutaImagen = "patada_lateral.jpg", GrupoMuscular = "Piernas" },
+        new Ejercicio { Nombre = "Patada Lateral", RutaImagen = "patada_lateral.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
         new Ejercicio { Nombre = "Peso Muerto", RutaImagen = "peso_muerto.jpg", GrupoMuscular = "Piernas" },
         new Ejercicio { Nombre = "Peso Muerto con Mancuernas", RutaImagen = "peso_muerto_con_mancuernas.jpg", GrupoMuscular = "Piernas" },
         new Ejercicio { Nombre = "Prensa de Piernas", RutaImagen = "prensa_de_piernas.jpg", GrupoMuscular = "Piernas" },
+        new Ejercicio { Nombre = "Puente de Glúteos a una Pierna", RutaImagen = "puente_de_gluteos_a_una_pierna.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
         new Ejercicio { Nombre = "Sentadilla con Barra", RutaImagen = "sentadilla_con_barra.jpg", GrupoMuscular = "Piernas" },
-        new Ejercicio { Nombre = "Sentadilla Estática", RutaImagen = "sentadilla_estatica.jpg", GrupoMuscular = "Piernas" },
+        new Ejercicio { Nombre = "Sentadilla Estática", RutaImagen = "sentadilla_estatica.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
         new Ejercicio { Nombre = "Sentadilla Hack", RutaImagen = "sentadilla_hack.jpg", GrupoMuscular = "Piernas" },
-        new Ejercicio { Nombre = "Sentadilla Libre", RutaImagen = "sentadilla_libre.jpg", GrupoMuscular = "Piernas" },
-        new Ejercicio { Nombre = "Sentadilla Media", RutaImagen = "sentadilla_media.jpg", GrupoMuscular = "Piernas" },
+        new Ejercicio { Nombre = "Sentadilla Libre", RutaImagen = "sentadilla_libre.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
+        new Ejercicio { Nombre = "Sentadilla Media", RutaImagen = "sentadilla_media.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
         new Ejercicio { Nombre = "Sentadilla Profunda en Smith", RutaImagen = "sentadilla_profunda_en_smith.jpg", GrupoMuscular = "Piernas" },
-        new Ejercicio { Nombre = "Sentadilla Sissy", RutaImagen = "sentadilla_sissy.jpg", GrupoMuscular = "Piernas" },
-        new Ejercicio { Nombre = "Sentadilla Sumo", RutaImagen = "sentadilla_sumo.jpg", GrupoMuscular = "Piernas" },
+        new Ejercicio { Nombre = "Sentadilla Sissy", RutaImagen = "sentadilla_sissy.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
+        new Ejercicio { Nombre = "Sentadilla Sumo", RutaImagen = "sentadilla_sumo.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
+        new Ejercicio { Nombre = "Subidas a Cajón o Silla", RutaImagen = "subidas_a_cajon_o_silla.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
+        new Ejercicio { Nombre = "Zancadas con Salto", RutaImagen = "zancadas_con_salto.jpg", GrupoMuscular = "Piernas", EsEnCasa = true },
 
-        // Hombros (30)
+        // Hombros (32)
+        new Ejercicio { Nombre = "Band Pull Apart", RutaImagen = "band_pull_apart.jpg", GrupoMuscular = "Hombros", EsEnCasa = true },
         new Ejercicio { Nombre = "Cruces en Poleas para Deltoides Posterior", RutaImagen = "cruces_en_poleas_para_deltoides_posterior.jpg", GrupoMuscular = "Hombros" },
         new Ejercicio { Nombre = "Elevación Frontal", RutaImagen = "elevacion_frontal.jpg", GrupoMuscular = "Hombros" },
         new Ejercicio { Nombre = "Elevación Frontal con Barra Recta", RutaImagen = "elevacion_frontal_con_barra_recta.jpg", GrupoMuscular = "Hombros" },
@@ -133,6 +143,7 @@ public static class DatabaseSeeder
         new Ejercicio { Nombre = "Elevaciones Laterales en Polea tras Espalda", RutaImagen = "elevaciones_laterales_en_polea_tras_espalda.jpg", GrupoMuscular = "Hombros" },
         new Ejercicio { Nombre = "Elevaciones Laterales Lu Raises", RutaImagen = "elevaciones_laterales_lu_raises.jpg", GrupoMuscular = "Hombros" },
         new Ejercicio { Nombre = "Encogimientos de Hombros", RutaImagen = "encogimientos_de_hombros.jpg", GrupoMuscular = "Hombros" },
+        new Ejercicio { Nombre = "Encogimientos en Máquina Smith", RutaImagen = "encogimientos_en_maquina_smith.jpg", GrupoMuscular = "Hombros", EsEnCasa = true },
         new Ejercicio { Nombre = "Face Pull en Polea", RutaImagen = "face_pull_en_polea.jpg", GrupoMuscular = "Hombros" },
         new Ejercicio { Nombre = "Militar Mancuerna", RutaImagen = "militar_mancuerna.jpg", GrupoMuscular = "Hombros" },
         new Ejercicio { Nombre = "Pájaros con Cables en Polea Baja", RutaImagen = "pajaros_con_cables_en_polea_baja.jpg", GrupoMuscular = "Hombros" },
@@ -148,12 +159,14 @@ public static class DatabaseSeeder
         new Ejercicio { Nombre = "Remo al Mentón con Barra", RutaImagen = "remo_al_menton_con_barra.jpg", GrupoMuscular = "Hombros" },
         new Ejercicio { Nombre = "Remo al Mentón en Polea Baja", RutaImagen = "remo_al_menton_en_polea_baja.jpg", GrupoMuscular = "Hombros" },
 
-        // Bíceps (14)
+        // Bíceps (16)
         new Ejercicio { Nombre = "Concentrado", RutaImagen = "concentrado.jpg", GrupoMuscular = "Bíceps" },
         new Ejercicio { Nombre = "Curl 21s", RutaImagen = "curl_21s.jpg", GrupoMuscular = "Bíceps" },
         new Ejercicio { Nombre = "Curl Araña", RutaImagen = "curl_arana.jpg", GrupoMuscular = "Bíceps" },
         new Ejercicio { Nombre = "Curl Bayesiano en Polea", RutaImagen = "curl_bayesiano_en_polea.jpg", GrupoMuscular = "Bíceps" },
         new Ejercicio { Nombre = "Curl con Barra Recta", RutaImagen = "curl_con_barra_recta.jpg", GrupoMuscular = "Bíceps" },
+        new Ejercicio { Nombre = "Curl de Bíceps con Banda Elástica", RutaImagen = "curl_de_biceps_con_banda_elastica.jpg", GrupoMuscular = "Bíceps", EsEnCasa = true },
+        new Ejercicio { Nombre = "Curl de Bíceps con Mochila", RutaImagen = "curl_de_biceps_con_mochila.jpg", GrupoMuscular = "Bíceps", EsEnCasa = true },
         new Ejercicio { Nombre = "Curl en Polea Baja con Barra Recta", RutaImagen = "curl_en_polea_baja_con_barra_recta.jpg", GrupoMuscular = "Bíceps" },
         new Ejercicio { Nombre = "Curl Inclinado con Mancuernas", RutaImagen = "curl_inclinado_con_mancuernas.jpg", GrupoMuscular = "Bíceps" },
         new Ejercicio { Nombre = "Curl Mancuerna Alternado", RutaImagen = "curl_mancuerna_alternado.jpg", GrupoMuscular = "Bíceps" },
@@ -164,16 +177,17 @@ public static class DatabaseSeeder
         new Ejercicio { Nombre = "Doble Bíceps en Polea", RutaImagen = "doble_biceps_en_polea.jpg", GrupoMuscular = "Bíceps" },
         new Ejercicio { Nombre = "Predicador Cerrado", RutaImagen = "predicador_cerrado.jpg", GrupoMuscular = "Bíceps" },
 
-        // Tríceps (14)
+        // Tríceps (15)
         new Ejercicio { Nombre = "Copa", RutaImagen = "copa.jpg", GrupoMuscular = "Tríceps" },
         new Ejercicio { Nombre = "Copa a una Mano", RutaImagen = "copa_a_una_mano.jpg", GrupoMuscular = "Tríceps" },
         new Ejercicio { Nombre = "Extensión Cruzada en Poleas Dobles", RutaImagen = "extension_cruzada_en_poleas_dobles.jpg", GrupoMuscular = "Tríceps" },
+        new Ejercicio { Nombre = "Extensión de Tríceps con Peso Corporal", RutaImagen = "extension_de_triceps_con_peso_corporal.jpg", GrupoMuscular = "Tríceps", EsEnCasa = true },
         new Ejercicio { Nombre = "Extensión en Barra", RutaImagen = "extension_en_barra.jpg", GrupoMuscular = "Tríceps" },
         new Ejercicio { Nombre = "Extensión tras Nuca en Polea Baja", RutaImagen = "extension_tras_nuca_en_polea_baja.jpg", GrupoMuscular = "Tríceps" },
         new Ejercicio { Nombre = "Extensión Trenza", RutaImagen = "extension_trenza.jpg", GrupoMuscular = "Tríceps" },
         new Ejercicio { Nombre = "Extensión Unilateral en Polea sin Maneral", RutaImagen = "extension_unilateral_en_polea_sin_maneral.jpg", GrupoMuscular = "Tríceps" },
-        new Ejercicio { Nombre = "Fondos en Banca", RutaImagen = "fondos_en_banca.jpg", GrupoMuscular = "Tríceps" },
-        new Ejercicio { Nombre = "Lagartijas Diamante", RutaImagen = "lagartijas_diamante.jpg", GrupoMuscular = "Tríceps" },
+        new Ejercicio { Nombre = "Fondos en Banca", RutaImagen = "fondos_en_banca.jpg", GrupoMuscular = "Tríceps", EsEnCasa = true },
+        new Ejercicio { Nombre = "Lagartijas Diamante", RutaImagen = "lagartijas_diamante.jpg", GrupoMuscular = "Tríceps", EsEnCasa = true },
         new Ejercicio { Nombre = "Patada de Tríceps con Mancuerna", RutaImagen = "patada_de_triceps_con_mancuerna.jpg", GrupoMuscular = "Tríceps" },
         new Ejercicio { Nombre = "Patada de Tríceps en Polea", RutaImagen = "patada_de_triceps_en_polea.jpg", GrupoMuscular = "Tríceps" },
         new Ejercicio { Nombre = "Press de Banca con Agarre Cerrado", RutaImagen = "press_de_banca_con_agarre_cerrado.jpg", GrupoMuscular = "Tríceps" },
@@ -191,31 +205,35 @@ public static class DatabaseSeeder
         new Ejercicio { Nombre = "Pronación y Supinación con Mancuerna", RutaImagen = "pronacion_y_supinacion_con_mancuerna.jpg", GrupoMuscular = "Antebrazos" },
         new Ejercicio { Nombre = "Rodillo de Muñeca con Cuerda y Disco", RutaImagen = "rodillo_de_muneca_con_cuerda_y_disco.jpg", GrupoMuscular = "Antebrazos" },
 
-        // Core (21)
-        new Ejercicio { Nombre = "Abdominales en V", RutaImagen = "abdominales_en_v.jpg", GrupoMuscular = "Core" },
-        new Ejercicio { Nombre = "Crunch Bicicleta", RutaImagen = "crunch_bicicleta.jpg", GrupoMuscular = "Core" },
+        // Core (22)
+        new Ejercicio { Nombre = "Abdominales en V", RutaImagen = "abdominales_en_v.jpg", GrupoMuscular = "Core", EsEnCasa = true },
+        new Ejercicio { Nombre = "Crunch Bicicleta", RutaImagen = "crunch_bicicleta.jpg", GrupoMuscular = "Core", EsEnCasa = true },
         new Ejercicio { Nombre = "Crunch en Fitball", RutaImagen = "crunch_en_fitball.jpg", GrupoMuscular = "Core" },
         new Ejercicio { Nombre = "Crunch en Máquina", RutaImagen = "crunch_en_maquina.jpg", GrupoMuscular = "Core" },
         new Ejercicio { Nombre = "Crunch en Polea Alta", RutaImagen = "crunch_en_polea_alta.jpg", GrupoMuscular = "Core" },
-        new Ejercicio { Nombre = "Dragon Flag", RutaImagen = "dragon_flag.jpg", GrupoMuscular = "Core" },
+        new Ejercicio { Nombre = "Dragon Flag", RutaImagen = "dragon_flag.jpg", GrupoMuscular = "Core", EsEnCasa = true },
         new Ejercicio { Nombre = "Elevación de Piernas Colgado en Barra", RutaImagen = "elevacion_de_piernas_colgado_en_barra.jpg", GrupoMuscular = "Core" },
-        new Ejercicio { Nombre = "Elevación de Piernas en Banco Plano", RutaImagen = "elevacion_de_piernas_en_banco_plano.jpg", GrupoMuscular = "Core" },
+        new Ejercicio { Nombre = "Elevación de Piernas en Banco Plano", RutaImagen = "elevacion_de_piernas_en_banco_plano.jpg", GrupoMuscular = "Core", EsEnCasa = true },
         new Ejercicio { Nombre = "Elevación de Rodillas en Paralelas", RutaImagen = "elevacion_de_rodillas_en_paralelas.jpg", GrupoMuscular = "Core" },
-        new Ejercicio { Nombre = "Encogimientos Abdominales", RutaImagen = "encogimientos_abdominales.jpg", GrupoMuscular = "Core" },
+        new Ejercicio { Nombre = "Encogimientos Abdominales", RutaImagen = "encogimientos_abdominales.jpg", GrupoMuscular = "Core", EsEnCasa = true },
+        new Ejercicio { Nombre = "Escaladores", RutaImagen = "escaladores.jpg", GrupoMuscular = "Core", EsEnCasa = true },
         new Ejercicio { Nombre = "Flexión Lateral con Mancuerna", RutaImagen = "flexion_lateral_con_mancuerna.jpg", GrupoMuscular = "Core" },
-        new Ejercicio { Nombre = "Giros Rusos", RutaImagen = "giros_rusos.jpg", GrupoMuscular = "Core" },
-        new Ejercicio { Nombre = "Hollow Body Hold", RutaImagen = "hollow_body_hold.jpg", GrupoMuscular = "Core" },
+        new Ejercicio { Nombre = "Giros Rusos", RutaImagen = "giros_rusos.jpg", GrupoMuscular = "Core", EsEnCasa = true },
+        new Ejercicio { Nombre = "Hollow Body Hold", RutaImagen = "hollow_body_hold.jpg", GrupoMuscular = "Core", EsEnCasa = true },
         new Ejercicio { Nombre = "Leñador en Polea", RutaImagen = "lenador_en_polea.jpg", GrupoMuscular = "Core" },
-        new Ejercicio { Nombre = "Limpiaparabrisas", RutaImagen = "limpiaparabrisas.jpg", GrupoMuscular = "Core" },
+        new Ejercicio { Nombre = "Limpiaparabrisas", RutaImagen = "limpiaparabrisas.jpg", GrupoMuscular = "Core", EsEnCasa = true },
         new Ejercicio { Nombre = "Pies a la Barra", RutaImagen = "pies_a_la_barra.jpg", GrupoMuscular = "Core" },
-        new Ejercicio { Nombre = "Plancha Frontal Clásica", RutaImagen = "plancha_frontal_clasica.jpg", GrupoMuscular = "Core" },
-        new Ejercicio { Nombre = "Plancha Lateral", RutaImagen = "plancha_lateral.jpg", GrupoMuscular = "Core" },
+        new Ejercicio { Nombre = "Plancha Frontal Clásica", RutaImagen = "plancha_frontal_clasica.jpg", GrupoMuscular = "Core", EsEnCasa = true },
+        new Ejercicio { Nombre = "Plancha Lateral", RutaImagen = "plancha_lateral.jpg", GrupoMuscular = "Core", EsEnCasa = true },
         new Ejercicio { Nombre = "Press Pallof en Polea", RutaImagen = "press_pallof_en_polea.jpg", GrupoMuscular = "Core" },
-        new Ejercicio { Nombre = "Rueda Abdominal", RutaImagen = "rueda_abdominal.jpg", GrupoMuscular = "Core" },
-        new Ejercicio { Nombre = "Tijeras Abdominales", RutaImagen = "tijeras_abdominales.jpg", GrupoMuscular = "Core" },
+        new Ejercicio { Nombre = "Rueda Abdominal", RutaImagen = "rueda_abdominal.jpg", GrupoMuscular = "Core", EsEnCasa = true },
+        new Ejercicio { Nombre = "Tijeras Abdominales", RutaImagen = "tijeras_abdominales.jpg", GrupoMuscular = "Core", EsEnCasa = true },
 
-        // Cuerpo Completo (1)
-        new Ejercicio { Nombre = "Camino del Granjero", RutaImagen = "camino_del_granjero.jpg", GrupoMuscular = "Cuerpo Completo" }
+        // Cuerpo Completo (4)
+        new Ejercicio { Nombre = "Burpees Clásicos", RutaImagen = "burpees_clasicos.jpg", GrupoMuscular = "Cuerpo Completo", EsEnCasa = true },
+        new Ejercicio { Nombre = "Camino del Granjero", RutaImagen = "camino_del_granjero.jpg", GrupoMuscular = "Cuerpo Completo" },
+        new Ejercicio { Nombre = "Paseo del Granjero Barra Hexagonal", RutaImagen = "paseo_del_granjero_barra_hexagonal.jpg", GrupoMuscular = "Cuerpo Completo", EsEnCasa = true },
+        new Ejercicio { Nombre = "Saltos de Tijera", RutaImagen = "saltos_de_tijera.jpg", GrupoMuscular = "Cuerpo Completo", EsEnCasa = true }
     };
 
     public static void Initialize(AppDbContext context)
@@ -251,6 +269,7 @@ public static class DatabaseSeeder
                     Nombre = seed.Nombre,
                     RutaImagen = seed.RutaImagen,
                     GrupoMuscular = seed.GrupoMuscular,
+                    EsEnCasa = seed.EsEnCasa,
                     UrlExplicacion = seed.UrlExplicacion
                 });
                 huboCambios = true;
@@ -268,6 +287,12 @@ public static class DatabaseSeeder
                     existente.GrupoMuscular.Equals("Brazos", StringComparison.OrdinalIgnoreCase))
                 {
                     existente.GrupoMuscular = seed.GrupoMuscular;
+                    huboCambios = true;
+                }
+
+                if (seed.EsEnCasa && !existente.EsEnCasa)
+                {
+                    existente.EsEnCasa = true;
                     huboCambios = true;
                 }
             }
